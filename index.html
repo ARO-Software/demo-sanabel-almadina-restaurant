@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سنابل المدينة · مطعم ومشاوي على الفحم — عمّان | Sanabel AlMadina</title>
+<meta name="description" content="مطعم ومملحمة سنابل المدينة في عمّان — لحوم طازجة يومياً، مشاوي على الفحم، شاورما، مناقيش وفطور عربي أصيل. Fresh charcoal grills & Levantine home cooking on Al Madina St, Amman." />
+<meta name="theme-color" content="#161009" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --char:#161009;          /* near-black warm charcoal (signage) */
+    --char-2:#211710;        /* raised charcoal */
+    --stone:#f4ecd9;         /* warm cream stone */
+    --cream:#fbf6ea;         /* lighter cream */
+    --gold:#c69a3e;          /* harvest gold / brass */
+    --gold-lo:#a97f2e;
+    --gold-hi:#ecd08a;       /* foil highlight */
+    --ember:#8a3b1c;         /* grill char / ember accent */
+    --olive:#404a29;         /* deep green (palms/wheat) */
+    --ink:#241f16;           /* body text on cream */
+    --muted:#7a6c53;         /* muted warm */
+    --line:rgba(198,154,62,.28);
+    --maxw:1120px;
+    --r:16px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --foil:linear-gradient(180deg,#f4dc9c 0%,#e2bd63 34%,#b98a2e 66%,#e7cd8b 100%);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.75;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.wordmark,.eyebrow{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .num{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.15rem,5vw,2.75rem);}
+  .section{padding-block:clamp(3.5rem,9vw,6.5rem);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-lo);
+    margin:0 0 1rem;
+  }
+  .eyebrow::before{content:"";width:1.6rem;height:1px;background:var(--gold);opacity:.7;}
+  h2.title{
+    font-size:clamp(1.9rem,6.4vw,3.15rem);
+    font-weight:700;line-height:1.15;margin:0 0 1rem;
+    letter-spacing:-.005em;
+  }
+  .lede{font-size:clamp(1rem,2.6vw,1.15rem);color:var(--muted);max-width:56ch;margin:0;}
+
+  /* ---------- wheat motif ---------- */
+  .wheat{display:inline-block;color:var(--gold);vertical-align:middle;}
+  .divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin-block:clamp(2rem,6vw,3rem);color:var(--gold);}
+  .divider::before,.divider::after{content:"";height:1px;width:min(28vw,150px);
+    background:linear-gradient(90deg,transparent,var(--gold));opacity:.55;}
+  .divider::after{background:linear-gradient(90deg,var(--gold),transparent);}
+  .divider .wheat{width:26px;height:auto;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    min-height:52px;padding:.85rem 1.5rem;border-radius:999px;
+    font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:1.02rem;
+    cursor:pointer;border:1.5px solid transparent;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s;
+    will-change:transform;
+  }
+  .btn svg{width:22px;height:22px;flex:none;}
+  .btn-wa{
+    background:linear-gradient(135deg,#1eae54,#0f8c41);color:#fff;
+    box-shadow:0 10px 26px -10px rgba(15,140,65,.7);
+  }
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(15,140,65,.75);}
+  .btn-gold{background:var(--foil);color:#2a1d07;box-shadow:0 10px 26px -12px rgba(198,154,62,.8);}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px -12px rgba(198,154,62,.85);}
+  .btn-ghost{border-color:var(--gold);color:var(--gold-hi);background:transparent;}
+  .btn-ghost:hover{background:rgba(198,154,62,.12);transform:translateY(-3px);}
+  .btn-ghost.on-light{color:var(--gold-lo);border-color:var(--gold-lo);}
+  .btn-ghost.on-light:hover{background:rgba(198,154,62,.12);}
+
+  /* ---------- header ---------- */
+  .head{
+    position:fixed;inset-block-start:0;inset-inline:0;z-index:50;
+    transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease);
+    padding-block:1.05rem;
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .head.scrolled{
+    background:rgba(19,13,8,.92);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 1px 0 rgba(198,154,62,.22),0 14px 34px -22px rgba(0,0,0,.8);
+    padding-block:.6rem;
+  }
+  .wordmark{display:flex;align-items:center;gap:.6rem;color:var(--stone);}
+  .wordmark .wheat{width:26px;color:var(--gold);transition:transform .5s var(--ease);}
+  .head.scrolled .wordmark .wheat{transform:rotate(0) scale(.9);}
+  .wordmark .wm-text{display:flex;flex-direction:column;line-height:1;}
+  .wordmark .wm-ar{
+    font-size:1.32rem;font-weight:700;letter-spacing:.01em;
+    background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .wordmark .wm-en{font-family:"IBM Plex Sans",sans-serif;font-size:.58rem;font-weight:500;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:.28rem;}
+  .head:not(.scrolled) .wordmark{color:#fff;}
+
+  .nav{display:none;}
+  .nav a{position:relative;font-size:.98rem;font-weight:500;color:var(--stone);opacity:.85;padding:.3rem 0;transition:opacity .25s;}
+  .nav a::after{content:"";position:absolute;inset-inline:0;inset-block-end:-2px;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease);}
+  .nav a:hover{opacity:1;}
+  .nav a:hover::after{transform:scaleX(1);}
+  .head-cta{display:none;}
+  @media(min-width:920px){
+    .nav{display:flex;gap:1.9rem;align-items:center;}
+    .head-cta{display:inline-flex;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:var(--stone);
+    background:
+      radial-gradient(120% 80% at 82% 8%,rgba(198,154,62,.16),transparent 55%),
+      radial-gradient(90% 70% at 8% 100%,rgba(138,59,28,.28),transparent 60%),
+      linear-gradient(165deg,#0f0a06 0%,#1c130b 52%,#241812 100%);
+    padding-block:clamp(7.5rem,20vw,10rem) clamp(3.5rem,9vw,6rem);
+    overflow:hidden;
+  }
+  .hero::before{ /* mashrabiya-ish dotted texture, echoes signage border */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(198,154,62,.14) 1px,transparent 1.4px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+  }
+  .hero-grid{position:relative;display:grid;gap:clamp(2.2rem,6vw,3.5rem);align-items:center;}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;}}
+  .hero-eyebrow{color:var(--gold-hi);}
+  .hero-eyebrow::before{background:var(--gold-hi);}
+  .hero h1{
+    font-size:clamp(2.9rem,13vw,5.4rem);font-weight:700;line-height:.98;margin:.2rem 0 .1rem;
+    letter-spacing:-.01em;
+  }
+  .hero h1 .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(198,154,62,.25));}
+  .hero h1 .city{display:block;color:var(--stone);font-size:.62em;opacity:.92;font-weight:600;margin-top:.15rem;}
+  .hero-sub{font-size:clamp(1.05rem,3vw,1.28rem);color:#e9ddc4;max-width:40ch;margin:1.2rem 0 0;font-weight:300;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.6rem .95rem;margin:1.6rem 0 0;align-items:center;}
+  .chip{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;
+    padding:.42rem .85rem;border-radius:999px;border:1px solid var(--line);color:#e9ddc4;background:rgba(255,255,255,.03);}
+  .chip .star{color:var(--gold-hi);}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2rem;}
+  .hero-cta .btn{flex:1 1 auto;min-width:min(100%,220px);}
+  @media(min-width:520px){.hero-cta .btn{flex:0 1 auto;}}
+
+  /* hero visual: engraved copper tray frame */
+  .tray{
+    position:relative;border-radius:22px;padding:14px;
+    background:
+      linear-gradient(145deg,#e7c07a,#b07a2f 30%,#8a5a22 55%,#d9ad61 80%,#7c4f1e);
+    box-shadow:0 30px 60px -26px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,240,200,.28);
+  }
+  .tray::after{content:"سنابل المدينة";position:absolute;inset-block-end:.55rem;inset-inline:0;
+    text-align:center;font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:.92rem;
+    letter-spacing:.06em;color:#5c3c14;text-shadow:0 1px 0 rgba(255,240,200,.4);}
+  .tray-inner{border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(90,55,20,.5);background:#1a120b;padding-bottom:1.7rem;}
+  .tray-inner img{aspect-ratio:4/3.05;object-fit:cover;width:100%;
+    transition:transform 1.2s var(--ease);}
+  .tray:hover .tray-inner img{transform:scale(1.05);}
+
+  /* ---------- about ---------- */
+  .about{background:var(--cream);position:relative;}
+  .about-grid{display:grid;gap:clamp(1.6rem,5vw,3rem);}
+  @media(min-width:820px){.about-grid{grid-template-columns:1fr 1fr;align-items:center;}}
+  .about-copy p{margin:0 0 1.05rem;font-size:1.04rem;}
+  .about-copy p.big{font-size:clamp(1.15rem,3vw,1.4rem);color:var(--ink);font-weight:500;line-height:1.6;}
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.8rem;}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.15rem;
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+  .pillar:hover{transform:translateY(-4px);box-shadow:0 16px 30px -20px rgba(120,80,20,.55);}
+  .pillar .wheat{width:22px;margin-bottom:.55rem;}
+  .pillar h3{font-size:1.05rem;margin:0 0 .2rem;color:var(--ember);}
+  .pillar p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.55;}
+  .about-photo{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 26px 50px -30px rgba(60,40,10,.6);}
+  .about-photo img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform 1.1s var(--ease);}
+  .about-photo:hover img{transform:scale(1.05);}
+  .about-photo .tag{position:absolute;inset-block-end:0;inset-inline:0;padding:1.4rem 1.2rem .95rem;
+    background:linear-gradient(0deg,rgba(15,10,6,.82),transparent);color:var(--stone);
+    font-family:"Reem Kufi",sans-serif;font-size:1.02rem;}
+
+  /* ---------- menu ---------- */
+  .menu{background:linear-gradient(180deg,#1a120b,#241811);color:var(--stone);position:relative;}
+  .menu::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(198,154,62,.1) 1px,transparent 1.3px);background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);}
+  .menu .eyebrow{color:var(--gold-hi);}.menu .eyebrow::before{background:var(--gold-hi);}
+  .menu .title{color:var(--stone);}
+  .menu .lede{color:#d8ccb2;}
+  .menu-note{color:var(--gold-hi);font-size:.86rem;margin-top:.4rem;font-weight:500;}
+  .menu-cats{position:relative;display:grid;gap:clamp(1.2rem,3vw,1.7rem);margin-top:clamp(2rem,6vw,3rem);}
+  @media(min-width:720px){.menu-cats{grid-template-columns:1fr 1fr;}}
+  .cat{
+    background:rgba(255,255,255,.035);border:1px solid rgba(198,154,62,.24);
+    border-radius:var(--r);padding:clamp(1.3rem,3.5vw,1.8rem);
+    transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+  }
+  .cat:hover{transform:translateY(-4px);border-color:rgba(198,154,62,.55);box-shadow:0 22px 40px -26px rgba(0,0,0,.8);}
+  .cat-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:1.1rem;padding-bottom:.85rem;
+    border-bottom:1px dashed rgba(198,154,62,.3);}
+  .cat-head .wheat{width:20px;flex:none;align-self:center;color:var(--gold);}
+  .cat-head h3{font-size:1.28rem;margin:0;color:var(--gold-hi);font-weight:600;}
+  .cat-head .en{font-family:"IBM Plex Sans",sans-serif;font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin-inline-start:auto;}
+  .item{display:flex;align-items:baseline;gap:.6rem;padding:.5rem 0;}
+  .item .nm{display:flex;flex-direction:column;}
+  .item .ar{font-size:1.02rem;font-weight:500;color:#f0e7d3;line-height:1.3;}
+  .item .en{font-family:"IBM Plex Sans",sans-serif;font-size:.75rem;color:var(--muted);letter-spacing:.02em;}
+  .item .dots{flex:1;border-bottom:1px dotted rgba(198,154,62,.35);transform:translateY(-4px);min-width:14px;}
+  .item .pr{font-family:"IBM Plex Sans",sans-serif;font-weight:600;color:var(--gold-hi);font-size:.98rem;white-space:nowrap;}
+  .item .pr small{font-size:.62em;font-weight:500;color:var(--muted);margin-inline-start:.2rem;}
+
+  /* ---------- gallery ---------- */
+  .gallery{background:var(--stone);}
+  .gal-grid{display:grid;gap:.7rem;grid-template-columns:1fr 1fr;margin-top:clamp(1.8rem,5vw,2.6rem);}
+  .gal-item{position:relative;overflow:hidden;border-radius:14px;background:#241811;
+    box-shadow:0 14px 30px -22px rgba(60,40,10,.7);}
+  .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s;}
+  .gal-item:hover img{transform:scale(1.09);}
+  .gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,10,6,.28),transparent 55%);opacity:0;transition:opacity .5s;}
+  .gal-item:hover::after{opacity:1;}
+  .gal-item.tall{grid-row:span 2;}
+  .gal-item.wide{grid-column:1 / -1;}
+  @media(min-width:720px){
+    .gal-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px;}
+    .gal-item{grid-row:span 1;}
+    .gal-item.tall{grid-row:span 2;}
+    .gal-item.wide{grid-column:span 2;grid-row:span 1;}
+    .gal-item.big{grid-column:span 1;grid-row:span 2;}
+  }
+
+  /* ---------- visit (hours + map) ---------- */
+  .visit{background:var(--cream);}
+  .visit-grid{display:grid;gap:clamp(1.6rem,5vw,2.6rem);}
+  @media(min-width:860px){.visit-grid{grid-template-columns:.92fr 1.08fr;align-items:stretch;}}
+  .hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:clamp(1.5rem,4vw,2.1rem);display:flex;flex-direction:column;}
+  .hours-open{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;
+    background:rgba(30,174,84,.12);color:#127a3b;border:1px solid rgba(30,174,84,.32);
+    padding:.35rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:1.3rem;}
+  .hours-open .dot{width:8px;height:8px;border-radius:50%;background:#1eae54;box-shadow:0 0 0 0 rgba(30,174,84,.6);}
+  .hours-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    padding:.75rem 0;border-bottom:1px dashed var(--line);}
+  .hours-row:last-of-type{border-bottom:none;}
+  .hours-row .d{font-weight:500;color:var(--ink);}
+  .hours-row .t{font-family:"IBM Plex Sans",sans-serif;color:var(--muted);font-size:.92rem;}
+  .addr{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--line);}
+  .addr .lbl{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lo);font-weight:600;}
+  .addr p{margin:.35rem 0 1.15rem;color:var(--ink);font-size:1.02rem;}
+  .map-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:300px;position:relative;box-shadow:0 20px 44px -30px rgba(60,40,10,.55);}
+  .map-card iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(.92);}
+
+  /* ---------- contact ---------- */
+  .contact{background:linear-gradient(160deg,#0f0a06,#211710 60%,#2c1d13);color:var(--stone);text-align:center;position:relative;overflow:hidden;}
+  .contact::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:radial-gradient(rgba(198,154,62,.12) 1px,transparent 1.3px);background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);}
+  .contact .inner{position:relative;max-width:640px;margin-inline:auto;}
+  .contact .eyebrow{color:var(--gold-hi);justify-content:center;}
+  .contact .eyebrow::before{background:var(--gold-hi);}
+  .contact h2{font-size:clamp(2rem,7vw,3.2rem);color:var(--stone);margin:0 0 .8rem;font-weight:700;line-height:1.1;}
+  .contact h2 .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .contact p{color:#d8ccb2;font-size:1.08rem;margin:0 auto 2rem;max-width:44ch;}
+  .contact-cta{display:flex;flex-wrap:wrap;gap:.85rem;justify-content:center;}
+  .contact-cta .btn{flex:1 1 auto;min-width:min(100%,240px);}
+  @media(min-width:520px){.contact-cta .btn{flex:0 1 auto;}}
+  .phone-line{margin-top:1.7rem;font-family:"IBM Plex Sans",sans-serif;letter-spacing:.05em;color:var(--gold-hi);font-size:1.05rem;}
+  .phone-line span{color:var(--muted);font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:.2rem;}
+
+  /* ---------- footer ---------- */
+  footer{background:#0c0805;color:#c9bda3;padding-block:clamp(2.6rem,7vw,3.6rem);}
+  .foot-grid{display:flex;flex-direction:column;gap:1.6rem;align-items:center;text-align:center;}
+  @media(min-width:720px){.foot-grid{flex-direction:row;justify-content:space-between;text-align:start;}}
+  .foot-mark{display:flex;align-items:center;gap:.7rem;}
+  .foot-mark .wheat{width:30px;color:var(--gold);}
+  .foot-mark .wm-ar{font-family:"Reem Kufi",sans-serif;font-size:1.4rem;font-weight:700;
+    background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .foot-mark .wm-en{font-family:"IBM Plex Sans",sans-serif;font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);}
+  .foot-meta{font-size:.88rem;color:#8c7f66;line-height:1.9;}
+  .foot-meta a{color:var(--gold-hi);}
+  .credit{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(198,154,62,.18);
+    text-align:center;font-size:.82rem;color:#7d7059;letter-spacing:.04em;}
+  .credit strong{color:var(--gold);font-weight:600;}
+
+  /* ---------- reveal animations ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal[data-d="1"]{transition-delay:.09s;}
+  .reveal[data-d="2"]{transition-delay:.18s;}
+  .reveal[data-d="3"]{transition-delay:.27s;}
+  .hero .reveal{transform:translateY(34px);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+    .reveal{opacity:1 !important;transform:none !important;}
+    .tray:hover .tray-inner img,.gal-item:hover img,.about-photo:hover img{transform:none;}
+  }
+
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- reusable wheat symbol -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
+  <symbol id="wheat" viewBox="0 0 60 122">
+    <g fill="currentColor" stroke="none">
+      <rect x="28.6" y="30" width="2.8" height="86" rx="1.4"/>
+      <!-- top grain -->
+      <path d="M30 12 c-5 5 -5 15 0 22 c5 -7 5 -17 0 -22Z"/>
+      <!-- paired grains down the stem -->
+      <g>
+        <path transform="translate(30 34) rotate(34)"  d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 34) rotate(-34)" d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 50) rotate(34)"  d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 50) rotate(-34)" d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 66) rotate(34)"  d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 66) rotate(-34)" d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 82) rotate(34)"  d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+        <path transform="translate(30 82) rotate(-34)" d="M0 0 c-4.6 4.4 -4.6 13 0 18.4 c4.6 -5.4 4.6 -14 0 -18.4Z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="head" id="head">
+  <div class="wrap head-inner">
+    <a class="wordmark" href="#top" aria-label="سنابل المدينة — الصفحة الرئيسية">
+      <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+      <span class="wm-text">
+        <span class="wm-ar">سنابل المدينة</span>
+        <span class="wm-en">Sanabel AlMadina</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#about">القصة</a>
+      <a href="#menu">القائمة</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#visit">الزيارة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn btn-gold head-cta" href="https://wa.me/96265546469" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.84-2-.94-.26-.1-.46-.15-.65.15-.2.3-.75.94-.92 1.13-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.57-.9-2.15-.24-.56-.48-.48-.65-.49h-.56c-.2 0-.5.07-.77.37-.26.3-1 .98-1 2.4 0 1.4 1.03 2.76 1.17 2.95.15.2 2.03 3.1 4.9 4.35.69.3 1.22.47 1.64.6.69.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.56-.34zM12.02 21.5h-.01a9.4 9.4 0 01-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 011.44-11.66 9.4 9.4 0 0113.28 13.29 9.4 9.4 0 01-6.66 2.78zM20.5 3.48A11.7 11.7 0 0012.02.02 11.72 11.72 0 001.87 17.6L.2 23.98l6.52-1.71a11.7 11.7 0 005.3 1.35h.01A11.72 11.72 0 0020.5 3.48z"/></svg>
+      واتساب
+    </a>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow hero-eyebrow reveal">مطعم ومملحمة · عمّان</span>
+      <h1 class="reveal" data-d="1">
+        <span class="foil">سنابل المدينة</span>
+        <span class="city">مشاوي على الفحم ولحوم طازجة</span>
+      </h1>
+      <p class="hero-sub reveal" data-d="2">
+        لحمنا يُذبح ويُشوى في نفس اليوم. مشاوي، شاورما، ومناقيش
+        على أصول الطبخ الشامي — على شارع المدينة المنورة منذ الفجر حتى منتصف الليل.
+      </p>
+      <div class="hero-meta reveal" data-d="2">
+        <span class="chip"><span class="star">★</span> <span class="num">4.3</span> تقييم Google</span>
+        <span class="chip">ملحمة طازجة يومياً</span>
+        <span class="chip">مفتوح كل يوم ٩ص – ١١:٣٠م</span>
+      </div>
+      <div class="hero-cta reveal" data-d="3">
+        <a class="btn btn-wa" href="https://wa.me/96265546469" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.84-2-.94-.26-.1-.46-.15-.65.15-.2.3-.75.94-.92 1.13-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.57-.9-2.15-.24-.56-.48-.48-.65-.49h-.56c-.2 0-.5.07-.77.37-.26.3-1 .98-1 2.4 0 1.4 1.03 2.76 1.17 2.95.15.2 2.03 3.1 4.9 4.35.69.3 1.22.47 1.64.6.69.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.56-.34zM12.02 21.5h-.01a9.4 9.4 0 01-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 011.44-11.66 9.4 9.4 0 0113.28 13.29 9.4 9.4 0 01-6.66 2.78z"/></svg>
+          اطلب عبر واتساب
+        </a>
+        <a class="btn btn-ghost" href="#menu">تصفّح القائمة</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal" data-d="2">
+      <figure class="tray" style="margin:0">
+        <div class="tray-inner">
+          <img src="./assets/photo-2.jpg" width="1280" height="960" alt="صحن مشاوي مشكّل على صينية نحاسية منقوشة باسم سنابل المدينة — كباب، ريش، وشقف لحم على الفحم" />
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy">
+        <span class="eyebrow reveal">قصتنا</span>
+        <h2 class="title reveal" data-d="1">سنابلٌ من الأرض،<br>ونارٌ من الفحم</h2>
+        <p class="big reveal" data-d="1">
+          في سنابل المدينة نبدأ من المصدر: مملحمتنا تختار اللحم طازجاً كل صباح،
+          والشوّاء يُشعل الفحم قبل أن يفتح المطعم أبوابه.
+        </p>
+        <p class="reveal" data-d="2">
+          طبخنا شاميٌّ بيتيّ بلا اختصارات — كبابٌ يُدَقّ باليد، شاورما تدور على السيخ طوال اليوم،
+          ومناقيش تخرج من الفرن ساخنة لفطور العائلة. كل صحنٍ يُقدَّم على صينية نحاسية
+          محفورٌ عليها اسمنا، كما تُقدَّم الولائم في بيوت المدينة.
+        </p>
+        <p class="reveal" data-d="2">
+          سُفرةٌ تتسع للعائلة، بأسعارٍ تُكرم الضيف، على شارع المدينة المنورة في عمّان.
+        </p>
+        <div class="pillars">
+          <div class="pillar reveal" data-d="1">
+            <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+            <h3>لحمٌ طازج يومياً</h3>
+            <p>مملحمة داخل المطعم — يُختار ويُشوى في نفس اليوم.</p>
+          </div>
+          <div class="pillar reveal" data-d="2">
+            <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+            <h3>على الفحم أصالةً</h3>
+            <p>نار فحمٍ حقيقية تمنح المشاوي نكهتها الدخانية.</p>
+          </div>
+          <div class="pillar reveal" data-d="1">
+            <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+            <h3>سُفرة العائلة</h3>
+            <p>صواني تكفي الجميع، وأجواء تليق باللمّة.</p>
+          </div>
+          <div class="pillar reveal" data-d="2">
+            <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+            <h3>من الفجر للسهرة</h3>
+            <p>فطورٌ باكر ومناقيش، وعشاءٌ حتى منتصف الليل.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="about-photo reveal" data-d="2" style="margin:0">
+        <img src="./assets/photo-3.jpg" width="1280" height="960" loading="lazy" alt="صينية مشاوي مشكّلة كاملة مع الخبز والمقبلات على طاولة عائلية في سنابل المدينة" />
+        <figcaption class="tag">صينية المشكّل — تكفي العائلة</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section menu" id="menu">
+  <div class="wrap">
+    <div style="max-width:640px">
+      <span class="eyebrow reveal">القائمة</span>
+      <h2 class="title reveal" data-d="1">من الفرن والسيخ والفحم</h2>
+      <p class="lede reveal" data-d="1">مختاراتٌ من مطبخنا الشامي. الأسعار بالدينار الأردني.</p>
+      <p class="menu-note reveal" data-d="2">الأسعار استرشادية للعرض · للطلب الدقيق تواصل معنا على واتساب</p>
+    </div>
+
+    <div class="menu-cats">
+      <!-- Shawarma -->
+      <div class="cat reveal" data-d="1">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>شاورما</h3><span class="en">Shawarma</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">شاورما لحمة — سندويش</span><span class="en">Lamb shawarma wrap</span></span><span class="dots"></span><span class="pr num">1.75<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">شاورما دجاج — سندويش</span><span class="en">Chicken shawarma wrap</span></span><span class="dots"></span><span class="pr num">1.25<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">صحن شاورما لحمة</span><span class="en">Lamb shawarma plate</span></span><span class="dots"></span><span class="pr num">4.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">شاورما عربي — كبير</span><span class="en">Arabic-style, large</span></span><span class="dots"></span><span class="pr num">2.50<small>د.أ</small></span></div>
+      </div>
+
+      <!-- Grills -->
+      <div class="cat reveal" data-d="2">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>مشاوي على الفحم</h3><span class="en">Charcoal Grills</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">مشكّل مشاوي — لشخصين</span><span class="en">Mixed grill, for two</span></span><span class="dots"></span><span class="pr num">14.00<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">كباب لحمة</span><span class="en">Lamb kebab</span></span><span class="dots"></span><span class="pr num">6.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">شيش طاووق</span><span class="en">Shish tawook</span></span><span class="dots"></span><span class="pr num">5.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">ريش غنم</span><span class="en">Lamb chops</span></span><span class="dots"></span><span class="pr num">9.00<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">شقف لحم مشوي</span><span class="en">Grilled meat cubes</span></span><span class="dots"></span><span class="pr num">7.00<small>د.أ</small></span></div>
+      </div>
+
+      <!-- Manaqish & breakfast -->
+      <div class="cat reveal" data-d="1">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>مناقيش وفطور</h3><span class="en">Manaqish &amp; Breakfast</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">منقوشة زعتر</span><span class="en">Zaatar manoush</span></span><span class="dots"></span><span class="pr num">0.60<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">منقوشة جبنة</span><span class="en">Cheese manoush</span></span><span class="dots"></span><span class="pr num">1.00<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">فطور عربي — حمص وفول وبيض</span><span class="en">Arabic breakfast spread</span></span><span class="dots"></span><span class="pr num">3.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">بيض بالسمنة البلدية</span><span class="en">Eggs in country ghee</span></span><span class="dots"></span><span class="pr num">2.50<small>د.أ</small></span></div>
+      </div>
+
+      <!-- Meals -->
+      <div class="cat reveal" data-d="2">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>وجبات</h3><span class="en">Meals</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">وجبة شاورما مع بطاطا ومشروب</span><span class="en">Shawarma meal + fries + drink</span></span><span class="dots"></span><span class="pr num">3.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">وجبة شيش طاووق</span><span class="en">Tawook meal</span></span><span class="dots"></span><span class="pr num">6.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">نص فرّوج مشوي</span><span class="en">Half grilled chicken</span></span><span class="dots"></span><span class="pr num">4.50<small>د.أ</small></span></div>
+      </div>
+
+      <!-- Appetizers -->
+      <div class="cat reveal" data-d="1">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>مقبلات</h3><span class="en">Appetizers</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">حمص</span><span class="en">Hummus</span></span><span class="dots"></span><span class="pr num">1.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">متبّل</span><span class="en">Mutabbal</span></span><span class="dots"></span><span class="pr num">1.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">تبولة</span><span class="en">Tabbouleh</span></span><span class="dots"></span><span class="pr num">2.00<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">فتّوش</span><span class="en">Fattoush</span></span><span class="dots"></span><span class="pr num">2.00<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">بطاطا مقلية</span><span class="en">French fries</span></span><span class="dots"></span><span class="pr num">1.25<small>د.أ</small></span></div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="cat reveal" data-d="2">
+        <div class="cat-head">
+          <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+          <h3>مشروبات</h3><span class="en">Drinks</span>
+        </div>
+        <div class="item"><span class="nm"><span class="ar">عيران</span><span class="en">Ayran</span></span><span class="dots"></span><span class="pr num">0.75<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">مشروبات غازية</span><span class="en">Soft drinks</span></span><span class="dots"></span><span class="pr num">0.75<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">شاي</span><span class="en">Tea</span></span><span class="dots"></span><span class="pr num">0.50<small>د.أ</small></span></div>
+        <div class="item"><span class="nm"><span class="ar">قهوة عربية</span><span class="en">Arabic coffee</span></span><span class="dots"></span><span class="pr num">1.00<small>د.أ</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <div style="max-width:640px">
+      <span class="eyebrow reveal">من المطعم</span>
+      <h2 class="title reveal" data-d="1">لمحاتٌ من سنابل المدينة</h2>
+      <p class="lede reveal" data-d="1">من واجهة المملحمة إلى صواني المشاوي على مائدتك.</p>
+    </div>
+    <div class="gal-grid reveal" data-d="1">
+      <a class="gal-item big" href="./assets/photo-2.jpg" target="_blank" rel="noopener" aria-label="عرض صورة صينية المشاوي المشكّلة">
+        <img src="./assets/photo-2.jpg" width="1280" height="960" loading="lazy" alt="صينية مشاوي مشكّلة نحاسية — كباب وريش وشقف لحم مع الخضار المشوي" />
+      </a>
+      <a class="gal-item" href="./assets/photo-4.jpg" target="_blank" rel="noopener" aria-label="عرض صورة واجهة المطعم">
+        <img src="./assets/photo-4.jpg" width="1280" height="1707" loading="lazy" alt="واجهة مطعم سنابل المدينة بحروفٍ ذهبية على الحجر" />
+      </a>
+      <a class="gal-item" href="./assets/photo-1.jpg" target="_blank" rel="noopener" aria-label="عرض صورة واجهة المملحمة">
+        <img src="./assets/photo-1.jpg" width="1280" height="960" loading="lazy" alt="واجهة المملحمة الزجاجية مع اللحوم الطازجة المعلّقة والنخيل" />
+      </a>
+      <a class="gal-item wide" href="./assets/photo-3.jpg" target="_blank" rel="noopener" aria-label="عرض صورة سُفرة المشاوي الكاملة">
+        <img src="./assets/photo-3.jpg" width="1280" height="960" loading="lazy" alt="سُفرة مشاوي كاملة مع الخبز والمقبلات والسلطات" />
+      </a>
+      <a class="gal-item" href="./assets/photo-5.jpg" target="_blank" rel="noopener" aria-label="عرض صورة اللافتة الذهبية مساءً">
+        <img src="./assets/photo-5.jpg" width="1280" height="573" loading="lazy" alt="لافتة سنابل المدينة الذهبية المضاءة مساءً" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="section visit" id="visit">
+  <div class="wrap">
+    <div style="max-width:640px">
+      <span class="eyebrow reveal">الزيارة</span>
+      <h2 class="title reveal" data-d="1">تفضّل عندنا</h2>
+    </div>
+    <div class="divider reveal" aria-hidden="true">
+      <span></span>
+      <svg class="wheat" viewBox="0 0 60 122"><use href="#wheat"/></svg>
+      <span></span>
+    </div>
+    <div class="visit-grid">
+      <div class="hours-card reveal" data-d="1">
+        <span class="hours-open"><span class="dot"></span> مفتوح الآن · حتى ١١:٣٠ مساءً</span>
+        <div class="hours-row"><span class="d">السبت – الخميس</span><span class="t num">9:00 ص – 11:30 م</span></div>
+        <div class="hours-row"><span class="d">الجمعة</span><span class="t num">9:00 ص – 11:30 م</span></div>
+        <div class="hours-row"><span class="d">كل أيام الأسبوع</span><span class="t">مفتوح يومياً</span></div>
+        <div class="addr">
+          <span class="lbl">العنوان</span>
+          <p>شارع المدينة المنورة، عمّان، الأردن</p>
+          <a class="btn btn-ghost on-light" href="https://maps.google.com/?cid=3146060547890067359&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            الاتجاهات · Directions
+          </a>
+        </div>
+      </div>
+      <div class="map-card reveal" data-d="2">
+        <iframe
+          src="https://maps.google.com/maps?q=31.979634899999997,35.8656442&z=17&hl=ar&output=embed"
+          title="موقع مطعم سنابل المدينة على خرائط Google"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap inner">
+    <span class="eyebrow reveal">تواصل معنا</span>
+    <h2 class="reveal" data-d="1">جوعان؟ <span class="foil">راسلنا الآن</span></h2>
+    <p class="reveal" data-d="1">اطلب صينيتك، احجز طاولتك للعائلة، أو اسأل عن مشاوي اليوم — رسالة واحدة على واتساب تكفي.</p>
+    <div class="contact-cta reveal" data-d="2">
+      <a class="btn btn-wa" href="https://wa.me/96265546469" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.84-2-.94-.26-.1-.46-.15-.65.15-.2.3-.75.94-.92 1.13-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.34.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.57-.9-2.15-.24-.56-.48-.48-.65-.49h-.56c-.2 0-.5.07-.77.37-.26.3-1 .98-1 2.4 0 1.4 1.03 2.76 1.17 2.95.15.2 2.03 3.1 4.9 4.35.69.3 1.22.47 1.64.6.69.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.56-.34zM12.02 21.5h-.01a9.4 9.4 0 01-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 011.44-11.66 9.4 9.4 0 0113.28 13.29 9.4 9.4 0 01-6.66 2.78z"/></svg>
+        تواصل عبر واتساب
+      </a>
+      <a class="btn btn-ghost" href="tel:+96265546469">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>
+        اتصل بنا
+      </a>
+    </div>
+    <p class="phone-line reveal" data-d="2"><span>الهاتف</span><span class="num" dir="ltr">+962 6 5546469</span></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-mark">
+        <svg class="wheat" viewBox="0 0 60 122" aria-hidden="true"><use href="#wheat"/></svg>
+        <span>
+          <span class="wm-ar" style="display:block">سنابل المدينة</span>
+          <span class="wm-en">Sanabel AlMadina · Restaurant &amp; Grill</span>
+        </span>
+      </div>
+      <div class="foot-meta">
+        شارع المدينة المنورة، عمّان، الأردن<br>
+        مفتوح يومياً · <span class="num">9:00</span> ص – <span class="num">11:30</span> م<br>
+        <a href="https://wa.me/96265546469" target="_blank" rel="noopener">واتساب</a> ·
+        <a href="tel:+96265546469" dir="ltr">+962 6 5546469</a>
+      </div>
+    </div>
+    <div class="credit">Demo by ARO Solutions</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sticky header condense */
+  var head = document.getElementById('head');
+  var onScroll = function(){
+    if(window.scrollY > 24){ head.classList.add('scrolled'); }
+    else{ head.classList.remove('scrolled'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.12});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* smooth anchor scroll with sticky-header offset */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var id = a.getAttribute('href');
+      if(id.length < 2) return;
+      var t = document.querySelector(id);
+      if(!t) return;
+      ev.preventDefault();
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
